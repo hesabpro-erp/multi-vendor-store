@@ -1,0 +1,20 @@
+<!doctype html><meta charset="utf-8">
+<body style="margin:0;font:14px system-ui;background:#fff">
+<div id="badge" style="position:fixed;bottom:0;left:0;right:0;background:#ff0;font:700 15px monospace;padding:8px;z-index:9">measuring…</div>
+<iframe id="f" src="/login/demo/admin?next=/app/catalog" style="border:0;width:100vw;height:calc(100vh - 40px)"></iframe>
+<script>
+const f=document.getElementById('f'), b=document.getElementById('badge');
+f.addEventListener('load',()=>setTimeout(()=>{
+  try{
+    const w=f.contentWindow, d=w.document;
+    const side=d.querySelector('.sidebar');
+    if(!side){b.textContent='no .sidebar found';return;}
+    const css=getComputedStyle(d.body).overflowX;
+    w.scrollTo(0,900);
+    w.requestAnimationFrame(()=>w.requestAnimationFrame(()=>{
+      const r=side.getBoundingClientRect();
+      b.textContent='body overflow-x='+css+'  scrollY='+Math.round(w.scrollY)+'  sidebar top='+Math.round(r.top)+'  onscreen='+(r.bottom>0 && r.top<w.innerHeight);
+    }));
+  }catch(e){b.textContent='probe error: '+e.message;}
+},1600));
+</script>
