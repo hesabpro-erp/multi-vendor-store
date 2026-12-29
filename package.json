@@ -1,0 +1,16 @@
+{
+  "name": "multi-vendor-store",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Multi Vendor Store - Arabic (RTL) multi-vendor marketplace: landing page, marketplace dashboard, seller app and buyer app. Node.js + SQLite, zero dependencies.",
+  "type": "module",
+  "engines": { "node": ">=22.5" },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "seed": "node src/seed.js",
+    "reset": "rm -f data/store.db data/store.db-* && node src/seed.js"
+  },
+  "keywords": ["marketplace", "multi-vendor", "ecommerce", "arabic", "rtl", "sqlite", "dashboard"],
+  "license": "MIT"
+}
